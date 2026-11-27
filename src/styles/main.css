@@ -1,0 +1,1134 @@
+@import "tailwindcss";
+
+:root {
+  /* Color Tokens (DESIGN.md) */
+  --color-primary: #1b1938;
+  --color-primary-deep: #0e0c1f;
+  --color-on-primary: #ffffff;
+  --color-ink: #292827;
+  --color-ink-mute: #73706d;
+  --color-ink-faint: #9a9794;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafaf8;
+  --color-surface-violet-soft: #c9b4fa;
+  --color-surface-teal-deep: #0e3030;
+  --color-surface-teal-mid: #155555;
+  --color-hairline: #e8e4dd;
+  --color-hairline-dark: #3f3a52;
+  --color-on-dark-mute: #bcbac9;
+  --color-on-dark-faint: #5a5772;
+
+  /* Typography */
+  --font-primary: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-display-xxl: 64px;
+  --text-display-xl: 48px;
+  --text-display-lg: 28px;
+  --text-display-md: 22px;
+  --text-heading-lg: 20px;
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-body-strong: 18.72px;
+  --text-button-md: 16px;
+  --text-button-cap: 14px;
+  --text-caption: 13px;
+  --text-micro: 12px;
+
+  /* Spacing Scale */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-huge: 64px;
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-primary);
+  font-size: var(--text-body-md);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio Application Shell (desktop locks to viewport height) */
+.clipply-shell {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@media (max-width: 1024px) {
+  .clipply-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+}
+
+/* Slim Minimal Top Bar (52px height) */
+.clipply-topbar {
+  height: 52px;
+  min-height: 52px;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 20;
+}
+
+.clipply-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface-violet-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.clipply-brand-title {
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.clipply-local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink-mute);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Recessed Segmented Controls (Top Bar & Sidebar) */
+.clipply-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+
+.clipply-seg-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-ink-mute);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.clipply-seg-btn:hover:not(:disabled) {
+  color: var(--color-ink);
+}
+
+.clipply-seg-btn.is-active {
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+  border-color: rgba(27, 25, 56, 0.08);
+  box-shadow: 0 1px 2px rgba(14, 12, 31, 0.08);
+  font-weight: 600;
+}
+
+.clipply-seg-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.clipply-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clipply-res-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.clipply-res-trigger:hover:not(:disabled) {
+  background-color: var(--color-canvas);
+  border-color: var(--color-ink-faint);
+}
+
+.clipply-res-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.clipply-res-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  padding: 10px;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 14px 36px rgba(14, 12, 31, 0.14);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clipply-res-popover.is-open {
+  display: flex;
+}
+
+@media (max-width: 960px) {
+  .clipply-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .clipply-topbar-center {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+
+  .clipply-local-badge {
+    display: none;
+  }
+}
+
+/* Studio Workspace Grid */
+.clipply-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+}
+
+@media (max-width: 1024px) {
+  .clipply-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Designer Artboard Stage */
+.clipply-stage-pane {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--color-canvas-soft);
+  background-image: radial-gradient(rgba(27, 25, 56, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 24px 28px 86px 28px;
+  gap: 14px;
+  transition: box-shadow 140ms ease;
+}
+
+.clipply-stage-pane.is-dragover {
+  box-shadow: inset 0 0 0 3px var(--color-surface-violet-soft);
+  background-color: rgba(201, 180, 250, 0.08);
+}
+
+.clipply-stage-surface {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.clipply-preview-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 22px 48px rgba(14, 12, 31, 0.12), 0 0 0 1px rgba(27, 25, 56, 0.06);
+}
+
+/* Floating Studio Dock */
+.clipply-studio-dock {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 10px;
+  border-radius: var(--radius-full);
+  background-color: rgba(27, 25, 56, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(14, 12, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--color-on-primary);
+  max-width: calc(100% - 28px);
+  transition: bottom 160ms ease;
+}
+
+.clipply-studio-dock.is-elevated {
+  bottom: 64px;
+}
+
+/* Real-time Microphone VU Meter */
+.clipply-vu-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-hairline);
+  overflow: hidden;
+}
+
+.clipply-vu-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-surface-teal-mid) 0%, var(--color-primary) 75%, var(--color-surface-violet-soft) 100%);
+  transition: width 60ms linear;
+}
+
+.clipply-dock-vu-pill {
+  display: none;
+  align-items: center;
+  width: 34px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.clipply-dock-vu-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-violet-soft);
+  transition: width 60ms linear;
+}
+
+.clipply-dock-icon-btn {
+  appearance: none;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--color-on-dark-mute);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease, transform 80ms ease;
+}
+
+.clipply-dock-icon-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-on-primary);
+}
+
+.clipply-dock-icon-btn.is-active {
+  background-color: rgba(201, 180, 250, 0.2);
+  color: var(--color-surface-violet-soft);
+  border-color: rgba(201, 180, 250, 0.35);
+}
+
+.clipply-dock-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clipply-dock-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-violet-soft);
+}
+
+.clipply-dock-divider {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.14);
+  margin: 0 4px;
+}
+
+.clipply-dock-record-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--color-surface-violet-soft);
+  color: var(--color-primary-deep);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 130ms ease, transform 80ms ease;
+}
+
+.clipply-dock-record-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.clipply-dock-record-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clipply-dock-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .clipply-stage-pane {
+    padding: 14px 14px 82px 14px;
+  }
+
+  .clipply-stage-surface {
+    min-height: 240px;
+  }
+
+  .clipply-studio-dock {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+}
+
+/* Tactile Right Inspector Sidebar */
+.clipply-sidebar {
+  background-color: var(--color-canvas);
+  border-left: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.clipply-sidebar-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+}
+
+.clipply-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clipply-sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .clipply-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--color-hairline);
+    height: auto;
+  }
+
+  .clipply-sidebar-scroll {
+    overflow-y: visible;
+  }
+}
+
+.clipply-tab-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+}
+
+.clipply-tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink-mute);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, box-shadow 130ms ease;
+}
+
+.clipply-tab-btn:hover {
+  color: var(--color-ink);
+}
+
+.clipply-tab-btn.is-active {
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+  border-color: rgba(27, 25, 56, 0.08);
+  box-shadow: 0 1px 3px rgba(14, 12, 31, 0.08);
+  font-weight: 600;
+}
+
+.clipply-field-label {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.clipply-section-label {
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-ink-mute);
+  margin: 0;
+}
+
+.clipply-value-pill {
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-mute);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-xs);
+  padding: 2px 6px;
+}
+
+.clipply-divider {
+  height: 1px;
+  background-color: var(--color-hairline);
+  border: 0;
+  margin: 0;
+}
+
+/* Primary / Secondary Buttons */
+.btn-primary-dark {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(14, 12, 31, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+}
+
+.btn-primary-dark:hover:not(:disabled) {
+  background-color: var(--color-primary-deep);
+  border-color: var(--color-primary-deep);
+  box-shadow: 0 3px 10px rgba(27, 25, 56, 0.24), inset 0 1px 0 rgba(201, 180, 250, 0.22);
+}
+
+.btn-primary-dark:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary-outline {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+.btn-secondary-outline:hover:not(:disabled) {
+  background-color: var(--color-canvas-soft);
+  border-color: var(--color-ink-faint);
+}
+
+.btn-secondary-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Pill Tabs */
+.pill-tab {
+  appearance: none;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-mute);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  padding: 7px 12px;
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 130ms ease;
+}
+
+.pill-tab:hover {
+  color: var(--color-ink);
+  border-color: var(--color-ink-faint);
+}
+
+.pill-tab.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* URL Input with Leading Icon */
+.clipply-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clipply-input-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--color-ink-faint);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.clipply-input {
+  width: 100%;
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: var(--radius-md);
+  padding: 8px 12px 8px 32px;
+  border: 1px solid var(--color-hairline);
+  outline: none;
+  transition: border-color 130ms ease, background-color 130ms ease, box-shadow 130ms ease;
+}
+
+.clipply-input:focus {
+  background-color: var(--color-canvas);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(27, 25, 56, 0.1);
+}
+
+/* Custom Range Sliders (4px track, filled #1b1938 progress, 14px circular thumb) */
+.clipply-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--color-primary) 0%,
+    var(--color-primary) var(--range-progress, 0%),
+    var(--color-hairline) var(--range-progress, 0%),
+    var(--color-hairline) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.clipply-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-canvas);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 1px 4px rgba(14, 12, 31, 0.22);
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 120ms ease;
+}
+
+.clipply-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(14, 12, 31, 0.28);
+}
+
+.clipply-range::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.clipply-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-canvas);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 1px 4px rgba(14, 12, 31, 0.22);
+  cursor: pointer;
+}
+
+/* Custom 36x20 Toggle Switches */
+.clipply-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.clipply-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.clipply-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.clipply-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-hairline);
+  transition: background-color 150ms ease;
+}
+
+.clipply-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-canvas);
+  box-shadow: 0 1px 3px rgba(14, 12, 31, 0.22);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clipply-switch-input:checked + .clipply-switch-track {
+  background-color: var(--color-primary);
+}
+
+.clipply-switch-input:checked + .clipply-switch-track .clipply-switch-knob {
+  transform: translateX(16px);
+}
+
+.clipply-switch-input:focus-visible + .clipply-switch-track {
+  box-shadow: 0 0 0 3px rgba(27, 25, 56, 0.16);
+}
+
+.clipply-switch-input:disabled + .clipply-switch-track {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Backdrop Swatches (4 columns, 4:3 rounded squares, inset hairline, ring-offset-2 active) */
+.swatch-btn {
+  appearance: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: inset 0 0 0 1px rgba(14, 12, 31, 0.1);
+  cursor: pointer;
+  position: relative;
+  transition: transform 100ms ease, box-shadow 140ms ease;
+}
+
+.swatch-btn:hover {
+  transform: translateY(-1px);
+}
+
+.swatch-btn.is-active {
+  box-shadow:
+    inset 0 0 0 1px rgba(14, 12, 31, 0.12),
+    0 0 0 2px var(--color-canvas),
+    0 0 0 4px var(--color-primary);
+}
+
+/* Mockup Visual Mini-Preview Tiles (2x2 Grid) */
+.clipply-style-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.clipply-style-tile:hover {
+  border-color: var(--color-ink-faint);
+}
+
+.clipply-style-tile.is-active {
+  background-color: rgba(201, 180, 250, 0.2);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.clipply-tile-artboard {
+  width: 100%;
+  height: 54px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #eae3ff 0%, #c9b4fa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  overflow: hidden;
+}
+
+.clipply-tile-window {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(14, 12, 31, 0.22);
+}
+
+.clipply-tile-window[data-style="macos-dark"] {
+  background-color: #fafaf8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.clipply-tile-window[data-style="macos-light"] {
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 25, 56, 0.14);
+}
+
+.clipply-tile-window[data-style="minimal-glass"] {
+  background-color: #fafaf8;
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 12px rgba(14, 12, 31, 0.2);
+}
+
+.clipply-tile-window[data-style="borderless"] {
+  background-color: #ffffff;
+  border-radius: 7px;
+  box-shadow: 0 6px 14px rgba(14, 12, 31, 0.25);
+}
+
+.clipply-tile-window[data-style="phone-minimal"] {
+  width: 30px;
+  height: 44px;
+  margin: 0 auto;
+  background-color: #fafaf8;
+  border: 2.5px solid #0e0c1f;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(14, 12, 31, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.clipply-tile-chrome {
+  height: 11px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.clipply-tile-window[data-style="macos-dark"] .clipply-tile-chrome {
+  background-color: #1b1938;
+}
+
+.clipply-tile-window[data-style="macos-light"] .clipply-tile-chrome {
+  background-color: #f3f1ec;
+  border-bottom: 1px solid #e8e4dd;
+}
+
+.clipply-tile-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 9999px;
+}
+
+/* Review Studio Dock Card (replaces old teal marketing band) */
+.clipply-review-bar {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(14, 12, 31, 0.05);
+}
+
+/* Post-Recording Timeline Cut & Zoom Tracks */
+.clipply-cut-segment {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: var(--radius-xs);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(115, 112, 109, 0.16) 0px,
+    rgba(115, 112, 109, 0.16) 5px,
+    rgba(232, 228, 221, 0.45) 5px,
+    rgba(232, 228, 221, 0.45) 10px
+  );
+  border: 1px solid var(--color-ink-faint);
+  z-index: 2;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.clipply-cut-segment.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(27, 25, 56, 0.16);
+}
+
+.clipply-zoom-track {
+  position: relative;
+  height: 30px;
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.clipply-zoom-segment {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(201, 180, 250, 0.34);
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: grab;
+  overflow: hidden;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.clipply-zoom-segment.is-selected {
+  background-color: rgba(201, 180, 250, 0.56);
+  box-shadow: 0 2px 8px rgba(27, 25, 56, 0.18);
+}
+
+.clipply-seg-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 2;
+}
+
+.clipply-seg-edge-left {
+  left: 0;
+}
+
+.clipply-seg-edge-right {
+  right: 0;
+}
+
+.clipply-seg-edge:hover {
+  background-color: rgba(27, 25, 56, 0.18);
+}
+
+/* Toast Notifications */
+.clipply-toast-region {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: 360px;
+  pointer-events: none;
+}
+
+.clipply-toast {
+  pointer-events: auto;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-hairline-dark);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 12px 28px rgba(14, 12, 31, 0.24);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.clipply-toast[data-tone="warning"] {
+  background-color: var(--color-surface-teal-deep);
+  border-color: var(--color-surface-teal-mid);
+}
+
+.clipply-toast[data-tone="error"] {
+  background-color: var(--color-primary-deep);
+  border-color: var(--color-surface-violet-soft);
+}
+
+/* Desktop-Only & Narrow Window Gate Cards */
+.clipply-gate-backdrop {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: var(--color-canvas-soft);
+  background-image: radial-gradient(rgba(27, 25, 56, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.clipply-gate-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow:
+    0 20px 44px rgba(14, 12, 31, 0.08),
+    0 1px 3px rgba(14, 12, 31, 0.05);
+}
+

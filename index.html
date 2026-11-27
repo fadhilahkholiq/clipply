@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipply — Browser Screen &amp; Mockup Recorder</title>
+    <meta
+      name="description"
+      content="Free, 100% client-side browser screen and mockup recorder. Frame screen captures or local videos with macOS and phone bezels, zoom keyframes, cuts, and MP4/GIF/WebM export."
+    />
+    <meta
+      name="keywords"
+      content="browser screen recorder, product demo recorder, screen mockup generator, zero-upload video recorder, webcodecs mp4 export, wasm gif recorder, phone frame video wrapper, clipply"
+    />
+    <meta name="author" content="Kholiq Fadhilah" />
+    <meta name="application-name" content="Clipply" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1938" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Clipply" />
+    <meta property="og:title" content="Clipply — Browser Screen &amp; Mockup Recorder" />
+    <meta
+      property="og:description"
+      content="Zero-server, 100% browser-based studio to record screens or wrap local videos in macOS &amp; phone frames with zoom keyframes, timeline cuts, and local MP4, GIF, or WebM export."
+    />
+    <meta property="og:image" content="/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Clipply browser screen and device mockup recorder preview"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clipply — Browser Screen &amp; Mockup Recorder" />
+    <meta
+      name="twitter:description"
+      content="Record product demos or wrap videos in macOS &amp; phone mockups over custom gradients, add spring zoom keyframes, trim/cut, and export locally with zero uploads."
+    />
+    <meta name="twitter:image" content="/og-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Clipply browser screen and device mockup recorder preview"
+    />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Clipply","alternateName":"Clipply — Browser Screen & Mockup Recorder","url":"https://github.com/fadhilahkholiq/clipply","sameAs":"https://github.com/fadhilahkholiq/clipply","author":{"@type":"Person","name":"Kholiq Fadhilah","url":"https://github.com/fadhilahkholiq/clipply"},"description":"Zero-server, 100% client-side browser screen and device mockup recorder. Wrap captures or local MP4/WebM videos in macOS or phone bezels with spring zoom keyframes, cuts, mic noise filtering, and local MP4/GIF/WebM export.","applicationCategory":"MultimediaApplication","applicationSubCategory":"Screen Recorder & Video Mockup Studio","operatingSystem":"Windows, macOS, Linux (Desktop Chrome, Edge, Firefox, Safari)","browserRequirements":"Requires Desktop Web Browser with Screen Capture API (getDisplayMedia), Canvas 2D, and WebAssembly.","isAccessibleForFree":true,"image":"/og-card.png","screenshot":"/og-card.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["100% client-side screen, window, and browser tab recording","Import local MP4 or WebM videos into Wrap Mode","macOS Dark, macOS Light, Minimal Glass, Borderless, and Phone device frames","Per-edge input video crop and Quick Top Crop (72px)","Spring-eased live zoom and post-recording Zoom Keyframe track","Non-destructive In/Out trimming, middle cut sections, and 1x-2x speed control","Microphone 80Hz high-pass filter, limiter, and live VU meter","Off-main-thread WebCodecs/WASM MP4, palette-optimized WASM GIF, WebM, and PNG export","Named Brand Profiles with schema-validated JSON import/export"]}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <main>
+        <h1>Clipply — Browser Screen &amp; Mockup Recorder</h1>
+        <p>
+          Clipply is a 100% client-side, zero-upload browser studio for recording product demos
+          and wrapping local MP4/WebM videos inside macOS, glass, or mobile phone frames.
+        </p>
+        <ul>
+          <li>Capture screen, window, or browser tab with optional webcam PiP and microphone cleanup.</li>
+          <li>Frame with gradients, solid colors, custom wallpapers, shadows, crop controls, and brand watermarks.</li>
+          <li>Edit non-destructively with In/Out trims, middle cut sections, zoom keyframes, and playback speed.</li>
+          <li>Export locally as MP4 (WebCodecs / WASM H.264), palette-optimized GIF, WebM, or PNG snapshot.</li>
+        </ul>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
