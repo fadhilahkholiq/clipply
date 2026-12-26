@@ -1,4 +1,4 @@
-# Clipply — Browser Screen & Mockup Recorder
+# Clipply
 
 Clipply is a **100% client-side, zero-server browser screen and video mockup studio** built for creating polished product demo videos and social clips entirely inside your browser.
 
